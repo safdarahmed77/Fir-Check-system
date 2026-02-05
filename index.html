@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Include the html2canvas library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+
+ 
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-direction: column;
+      height: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 20px;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: block;
+      color: #34495e;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+    }
+
+    input[type="submit"], #screenshotBtn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #1b4764;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    input[type="submit"]:hover, #screenshotBtn:hover {
+      background-color: #2980b9;
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    th {
+      background-color: #3498db;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    img {
+      max-width: 150px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    h3 {
+      color: #2c3e50;
+      font-size: 22px;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      form {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      table {
+        font-size: 14px;
+      }
+
+      th, td {
+        padding: 10px;
+      }
+
+      #screenshotBtn {
+        padding: 10px;
+      }
+    }
+	th {
+    background-color: #2a4868e3;
+    color: white;
+}
+
+  </style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create By Safdar khan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      padding: 20px;
+      margin: 0;
+    }
+
+    /* Police-Themed Header Styling */
+    .header-bar {
+      background: linear-gradient(135deg, #003366, #0066cc);
+      color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 30px;
+    }
+
+    .header-bar i {
+      font-size: 35px;
+      margin-right: 15px;
+    }
+
+    .header-bar .title {
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    /* Button for toggle feature */
+    .toggle-button {
+      background-color: #007BFF;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 20px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .toggle-button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Grid Styling */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .feature-box {
+      background-color: #003366;
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .feature-box:hover {
+      transform: scale(1.05);
+    }
+
+    .feature-box i {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .urdu {
+      font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+      direction: rtl;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    /* Hide the grid by default */
+    .grid-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Bar -->
+  <div class="header-bar">
+    <i class="fas fa-shield-alt"></i>
+    <div class="title">Create By Safdar Khan</div>
+  </div>
+
+  <!-- Toggle Button -->
+  <button class="toggle-button" onclick="toggleFeatures()">Show Features</button>
+
+  <!-- Grid of Features (Initially hidden) -->
+  <div class="grid grid-hidden">
+
+    <!-- Feature 1: CRO Basic Info -->
+    <div class="feature-box">
+      <i class="fas fa-id-badge"></i>
+      <div class="feature-title">CRO Basic Info</div>
+      <div class="urdu">سی آر او بنیادی معلومات</div>
+    </div>
+
+    <!-- Feature 2: FIR Details -->
+    <div class="feature-box">
+      <i class="fas fa-file-alt"></i>
+      <div class="feature-title">FIR Details</div>
+      <div class="urdu">ایف آئی آر کی تفصیلات</div>
+    </div>
+
+    <!-- Feature 3: Suspects (Mulzmaan) -->
+    <div class="feature-box">
+      <i class="fas fa-user-secret"></i>
+      <div class="feature-title">Suspects (Mulzmaan)</div>
+      <div class="urdu">ملزمان کی تفصیلات</div>
+    </div>
+
+    <!-- Feature 4: Jail Records -->
+    <div class="feature-box">
+      <i class="fas fa-gavel"></i>
+      <div class="feature-title">Jail Records</div>
+      <div class="urdu">جیل کا ریکارڈ</div>
+    </div>
+
+    <!-- Feature 5: Hotel/Travel Data -->
+    <div class="feature-box">
+      <i class="fas fa-hotel"></i>
+      <div class="feature-title">Hotel/Travel Data</div>
+      <div class="urdu">ہوٹل / سفر کی معلومات</div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleFeatures() {
+      var grid = document.querySelector('.grid');
+      var button = document.querySelector('.toggle-button');
+
+      // Toggle the visibility of the grid
+      grid.classList.toggle('grid-hidden');
+
+      // Change the button text based on visibility
+      if (grid.classList.contains('grid-hidden')) {
+        button.textContent = 'Show Features';
+      } else {
+        button.textContent = 'Hide Features';
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+ 
+  
+  <form method="POST">
+    <label for="cnic">Enter CNIC (xxxxx-xxxxxxx-x):</label>
+    <input type="text" id="cnic" name="cnic" required placeholder="Enter CNIC here...">
+    <input type="submit" value="Search">
+  </form>
+
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save Screenshot</title>
+    <script>
+        function printPage() {
+            window.print();
+        }
+    </script>
+</head>
+<body>
+    <!-- The content you want to print goes here -->
+   <style>
+     @media print {
+  body * {
+    visibility: hidden;
+  }
+  #content, #content * {
+    visibility: visible;
+  }
+  #content {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+   </style>
+   <style>
+  @media print {
+    table, th, td {
+      border: 1px solid black;
+    }
+    th, td {
+      background-color: #3498db !important;
+      color: black !important;
+    }
+th {
+      background-color: #3498db;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    /* Optional: Hide the print button */
+    button {
+      display: none;
+    }
+  }
+</style>
+
+       
+   
+
+    <!-- Print Button -->
+    <button onclick="printPage()">Print Page</button>
+</body>
+</html>
+  <div id="content">
+
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cnic'])) {
+    $cnic = $_POST['cnic'];
+
+    $postFields = http_build_query([
+        'user_id' => '3858',
+        'cnic' => $cnic,
+        'group_id' => '0',
+        'region_id' => '0',
+        'district_id' => ''
+    ]);
+
+    $curl = curl_init();
+
+    curl_setopt_array($curl, [
+        CURLOPT_URL => 'https://fir.punjabpolice.gov.pk/restapi/All_api/checkPersonForHrmis',
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 30,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'POST',
+        CURLOPT_POSTFIELDS => $postFields,
+        CURLOPT_COOKIE => 'd1796422_8a25e425=oh3ctth99b0kb1n3q2h69msmt1rhnlo4',
+        CURLOPT_HTTPHEADER => [
+            'User-Agent: okhttp/4.9.1',
+            'Connection: Keep-Alive',
+            'Accept-Encoding: gzip',
+            'Content-Type: application/x-www-form-urlencoded',
+            'PSRMS-API-KEY: POLICEPOMOBAPP3G4H5U6K8O8P57909V0C2FFD7F',
+        ],
+    ]);
+
+    $response = curl_exec($curl);
+    $err = curl_error($curl);
+    curl_close($curl);
+
+    echo '<h3>Tracked Data:</h3>';
+
+    if ($err) {
+        echo '<p style="color:red;">cURL Error: ' . htmlspecialchars($err) . '</p>';
+    } else {
+        $clean_response = preg_replace('/^\xEF\xBB\xBF/', '', $response);
+        $clean_response = trim($clean_response);
+
+        $data = json_decode($clean_response, true);
+
+        if (json_last_error() === JSON_ERROR_NONE && is_array($data)) {
+
+            $label_mapping = [
+                'fir_district' => 'FIR District',
+                'fir_ps' => 'Police Station',
+                'fir_no' => 'FIR Number',
+                'fir_year' => 'FIR Year',
+                'secName' => 'Section Name',
+                'fir_offence_date' => 'Offence Date',
+                'fir_offecnce' => 'Offence',
+                'fir_status' => 'FIR Status',
+                'sus_name' => 'Suspect Name',
+                'sus_parent_name' => 'Parent Name',
+                'sus_gender' => 'Gender',
+                'sus_cast' => 'Caste',
+                'sus_address' => 'Address',
+                'sus_phone' => 'Phone',
+                'sus_status' => 'Status',
+                'No_name' => 'No Name',
+                'No_cro_no' => 'No Cro No',
+                'No_district' => 'No District',
+                'No_cro_district' => 'No Cro District',
+                'No_status' => 'No Status',
+                'Cro_data' => 'Cro Data'
+            ];
+
+            if (isset($data['CRO']['cro']['basicInfo'])) {
+                $info = $data['CRO']['cro']['basicInfo'];
+                echo '<h3>Pakistani Technology Tracking</h3><table border="1" cellpadding="5">';
+                foreach ($info as $key => $val) {
+                    $label = isset($label_mapping[$key]) ? $label_mapping[$key] : ucfirst(str_replace('_', ' ', $key));
+                    if ($key === 'photo' && !empty($val)) {
+                        echo '<tr><th>Photo</th><td><img src="data:image/jpeg;base64,' . $val . '" alt="CRO Picture"></td></tr>';
+                    } else {
+                        echo '<tr><th>' . htmlspecialchars($label) . '</th><td>' . htmlspecialchars($val) . '</td></tr>';
+                    }
+                }
+                echo '</table>';
+            }
+
+            if (!empty($data['CRO']['cro']['firdetail'])) {
+                echo '<h3>CRO FIR Record</h3><table border="1" cellpadding="5"><tr>';
+                foreach ($data['CRO']['cro']['firdetail'][0] as $k => $v) {
+                    $label = isset($label_mapping[$k]) ? $label_mapping[$k] : ucfirst(str_replace('_', ' ', $k));
+                    echo '<th>' . htmlspecialchars($label) . '</th>';
+                }
+                echo '</tr>';
+                foreach ($data['CRO']['cro']['firdetail'] as $row) {
+                    echo '<tr>';
+                    foreach ($row as $v) {
+                        echo '<td>' . htmlspecialchars($v) . '</td>';
+                    }
+                    echo '</tr>';
+                }
+                echo '</table>';
+            }
+
+            if (!empty($data['Mulzmaan'])) {
+                echo '<h3>PUNJAB FIR FOUND (پولیس اسٹیشن  ایف آئی آر ریکارڈ)</h3><table border="1" cellpadding="5"><tr>';
+                foreach ($data['Mulzmaan'][0] as $k => $v) {
+                    $label = isset($label_mapping[$k]) ? $label_mapping[$k] : ucfirst(str_replace('_', ' ', $k));
+                    echo '<th>' . htmlspecialchars($label) . '</th>';
+                }
+                echo '</tr>';
+                foreach ($data['Mulzmaan'] as $row) {
+                    echo '<tr>';
+                    foreach ($row as $v) {
+                        echo '<td>' . htmlspecialchars($v) . '</td>';
+                    }
+                    echo '</tr>';
+                }
+                echo '</table>';
+            }
+
+            if (!empty($data['Jail']['data'])) {
+                echo '<h3>Jail Record</h3><table border="1" cellpadding="5">';
+                foreach ($data['Jail']['data'] as $key => $val) {
+                    $label = isset($label_mapping[$key]) ? $label_mapping[$key] : ucfirst(str_replace('_', ' ', $key));
+                    echo '<tr><th>' . htmlspecialchars($label) . '</th><td>' . htmlspecialchars($val) . '</td></tr>';
+                }
+                echo '</table>';
+            }
+
+            // ✅ Hotel Records
+            if (!empty($data['Hotel_travelEye']['arrHotel'])) {
+                echo '<h3>Hotel Records</h3>';
+                echo '<table border="1" cellpadding="5" cellspacing="0">';
+                echo '<tr>
+                        <th>Guest Name</th>
+                        <th>Father Name</th>
+						 <th>Person Address</th>
+						  <th>Person Mobile</th>
+                        <th>CNIC</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Hotel Name</th>
+                        <th>Hotel Address</th>
+                        <th>Police Station</th>
+                        <th>District</th>
+                        <th>Type</th>
+                      </tr>';
+                foreach ($data['Hotel_travelEye']['arrHotel'] as $hotel) {
+                    echo '<tr>';
+                    echo '<td>' . htmlspecialchars($hotel['guestName']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['guestFatherName']) . '</td>';
+					 echo '<td>' . htmlspecialchars($hotel['PermanentAddress']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['CellNo']) . '</td>';
+					 echo '<td>' . htmlspecialchars($hotel['CNIC']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['CheckIn']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['CheckOut']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['HotelName']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['HotelAddress']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['PoliceStation']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['District']) . '</td>';
+                    echo '<td>' . htmlspecialchars($hotel['type']) . '</td>';
+                    echo '</tr>';
+                }
+                echo '</table>';
+            }
+
+            // ✅ Travel Records
+            if (!empty($data['Hotel_travelEye']['arrTravel'])) {
+                echo '<h3>Travel Records</h3>';
+                echo '<table border="1" cellpadding="5" cellspacing="0">';
+                echo '<tr>
+                        <th>Name</th>
+                        <th>Route From</th>
+                        <th>Route To</th>
+                        <th>Date/Time</th>
+                      </tr>';
+                foreach ($data['Hotel_travelEye']['arrTravel'] as $travel) {
+                    echo '<tr>';
+                    echo '<td>' . htmlspecialchars($travel['Name']) . '</td>';
+                    echo '<td>' . htmlspecialchars($travel['route_from']) . '</td>';
+                    echo '<td>' . htmlspecialchars($travel['route_to']) . '</td>';
+                    echo '<td>' . htmlspecialchars($travel['datetime']) . '</td>';
+                    echo '</tr>';
+                }
+                echo '</table>';
+            }
+
+        } else {
+            echo '<p>No records found or invalid response format.</p>';
+        }
+    }
+}
+?>
+
+  </div>
+
+ 
+
+ 
+
+</body>
+</html>
